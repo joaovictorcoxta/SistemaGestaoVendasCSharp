@@ -8,9 +8,9 @@ namespace Desafio3.Services;
 
 public class VendedorService
 {
-    private readonly VendedorRepository _repository;
+    private readonly IVendedorRepository _repository;
 
-    public VendedorService(VendedorRepository repository)
+    public VendedorService(IVendedorRepository repository)
     {
         _repository = repository;
     }

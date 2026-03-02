@@ -8,13 +8,15 @@ namespace Desafio3.Services;
 
 public class VendaService
 {
-    private readonly VendaRepository _vendaRepository;
-    private readonly VendedorRepository _vendedorRepository;
+    private readonly IVendaRepository _vendaRepository;
+    private readonly IVendedorRepository _vendedorRepository;
+    private readonly INotificadorRepository _notificador;
 
-    public VendaService(VendaRepository vendaRepository, VendedorRepository vendedorRepository)
+    public VendaService(IVendaRepository vendaRepository, IVendedorRepository vendedorRepository,INotificadorRepository notificadorRepository)
     {   
         _vendaRepository = vendaRepository;
         _vendedorRepository = vendedorRepository;
+        _notificador=notificadorRepository;
     }
 
     
@@ -35,6 +37,7 @@ public class VendaService
         };
 
         _vendaRepository.Adicionar(novaVenda);
+        _notificador.Enviar($"Parabens {vendedor.Nome}, voce realizou uma nova venda!");
     }
 
     public void GerarRankingVendedores()

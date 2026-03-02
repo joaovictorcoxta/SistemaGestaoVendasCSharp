@@ -1,18 +1,20 @@
-﻿using Desafio3.Repositories;
+﻿using Desafio3.Models;
+using Desafio3.Notifications;
+using Desafio3.Repositories;
 using Desafio3.Services;
-using System.Net.WebSockets;
-using Desafio3.Models;
-using System.Reflection.Metadata;
 using System.Data;
+using System.Net.WebSockets;
+using System.Reflection.Metadata;
 
 namespace Desafio3;
 
 public class Program
 {
-    private static VendaRepository _vendaRepository=new VendaRepository();
-    private static VendedorRepository _vendedorRepository=new VendedorRepository(); 
+    private static IVendaRepository _vendaRepository=new VendaRepository();
+    private static INotificadorRepository _notificador = new EmailNotificador();
+    private static IVendedorRepository _vendedorRepository=new VendedorRepository(); 
     private static VendedorService vendedorService=new VendedorService(_vendedorRepository);
-    private static VendaService _vendaService=new VendaService(_vendaRepository, _vendedorRepository);
+    private static VendaService _vendaService=new VendaService(_vendaRepository, _vendedorRepository,_notificador);
 
  
     public static void Main(string[] args)

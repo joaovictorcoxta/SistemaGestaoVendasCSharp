@@ -5,7 +5,7 @@ using Desafio3.Models;
 
 namespace Desafio3.Repositories;
 
-public class VendedorRepository
+public class VendedorRepository : IVendedorRepository
 {
 
     private readonly List<Vendedor> _vendedores=new List<Vendedor>();
